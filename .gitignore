@@ -1,0 +1,14 @@
+*.json
+*.pkl
+*.wav
+*.jpg
+*.zip
+*.exe
+.env*
+data/
+logs/
+backup/
+models/
+__pycache__/
+.venv*/
+.vscode/
