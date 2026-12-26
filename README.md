@@ -22,3 +22,8 @@ Project 5.0 對應 Windows v1.0.3 TkFix 候選封裝。此版供程式審閱，�
 - models/spkrec-ecapa-voxceleb/hyperparams.yaml
 - models/spkrec-ecapa-voxceleb/label_encoder.ckpt
 - models/spkrec-ecapa-voxceleb/mean_var_norm_emb.ckpt
+## 展示與原始碼
+
+| 專題展示網站 | GitHub 原始碼 |
+|:---:|:---:|
+| [<img src="site.png" width="200" alt="開啟專題網站">](https://ncut-smartlock-exhibit.jiasyuan-y.chatgpt.site) | [<img src="github.png" width="200" alt="查看原始碼">](https://github.com/JiasyuanYang/NCUT-SmartLock) |
