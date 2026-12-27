@@ -1,0 +1,109 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0b10"><title>多因子智慧安全鎖｜勤益電子工程系實務專題</title><style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#0b0b10;color:#f6f5f2;font:16px/1.65 "Inter","Microsoft JhengHei",system-ui,sans-serif}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}header,main,footer{width:min(1216px,91%);margin:auto}header{display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid #323239}.brand{font-size:24px;font-weight:850;letter-spacing:-1px;display:flex;align-items:center;gap:9px}.brand b,.accent{color:#ff792d}.shield{display:grid;place-items:center;background:#ff792d;color:#161313;clip-path:polygon(50% 0,94% 18%,88% 65%,50% 100%,12% 65%,6% 18%);width:29px;height:33px;font:900 17px monospace}nav{display:flex;gap:26px;font-size:15px}nav a:hover,summary:hover{color:#ff904f}.hero{display:grid;grid-template-columns: .87fr 1.35fr;align-items:center;gap:4%;padding:clamp(48px,7vw,100px) 0}.kicker,small,.mono{font:600 13px/1.5 ui-monospace,monospace;letter-spacing:.08em;color:#ff964f}.kicker{display:flex;align-items:center;gap:10px}.kicker:before{content:"";width:26px;height:2px;background:#ff792d}h1{font-size:clamp(44px,4.9vw,76px);letter-spacing:-.065em;line-height:1.14;margin:18px 0 22px}h1 span{display:block;color:#ff792d}p{color:#c1bfc7;max-width:62ch;margin:10px 0 20px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.btn,button{background:#232229;color:#f6f5f2;border:1px solid #434149;padding:10px 18px;border-radius:6px;font-weight:650}.primary{background:#ff792d;color:#19100c;border-color:#ff792d}.btn:hover,button:hover{filter:brightness(1.15)}figure{margin:0}.screen{overflow:hidden;border:1px solid #464149;border-radius:14px;background:#101015;box-shadow:0 24px 84px #0008,0 0 60px #ff60100c}.chrome,.caption{padding:10px 15px;display:flex;align-items:center;justify-content:space-between;font:13px/1.4 ui-monospace,monospace;color:#c7c3ca}.chrome{background:#202025;border-bottom:1px solid #343239}.dots{color:#9c8b7d;letter-spacing:4px}.shot{aspect-ratio:1000/690;overflow:hidden}.shot img{width:100%;display:block}.caption{border-top:1px solid #333139}.caption button{font-size:14px;border:0;padding:4px 8px}.section{padding:48px 0 54px;border-top:1px solid #333139;scroll-margin-top:20px}h2{font-size:clamp(28px,3.4vw,45px);line-height:1.22;margin:8px 0 22px;letter-spacing:-.045em}h3{margin:8px 0;font-size:23px}.steps{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}.step{text-align:left;position:relative;padding:22px;background:#18181e;border-color:#39383f}.step[aria-pressed=true]{border-color:#ff792d;background:linear-gradient(115deg,#361f16,#1c191a)}.step strong{display:block;font-size:23px}.step span{font:14px ui-monospace,monospace;color:#bcb8c0}.detail{padding:22px 0 0;display:grid;grid-template-columns:1fr 2fr;gap:20px}.detail p{margin:6px 0}.rows{border-top:1px solid #39383f}details{border-bottom:1px solid #39383f;padding:15px 0}summary{cursor:pointer;font-weight:650}details p{padding-left:18px}.evidence{display:grid;grid-template-columns:.85fr 1.35fr;gap:5%}.ledger article{border-top:1px solid #39383f;padding:15px 0}.ledger b{display:block}.ledger p{margin:5px 0}.status{font:600 13px monospace;color:#ffac7d}footer{border-top:1px solid #37343a;padding:22px 0 38px;color:#aaa6ae;font-size:14px}dialog{width:min(960px,96vw);max-height:94vh;background:#17171b;color:white;border:1px solid #504a4b;border-radius:12px;padding:12px}dialog::backdrop{background:#000c}dialog button{float:right;margin-bottom:8px}dialog .shot{clear:both}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #ffc188;outline-offset:3px}@media(max-width:820px){.hero{grid-template-columns:1fr;gap:32px}.hero p{max-width:48ch}.evidence{grid-template-columns:1fr}.section{padding:34px 0}.steps{gap:7px}.step{padding:12px}.step strong{font-size:18px}.detail{grid-template-columns:1fr;gap:0}}@media(max-width:540px){header{align-items:flex-start;gap:12px;flex-direction:column;padding:13px 0}nav{gap:22px}.hero{padding:35px 0}.steps{grid-template-columns:1fr}.step{display:flex;align-items:center;gap:12px}.step span{margin-left:auto}.hero h1 span{display:inline}.caption{font-size:12px}.actions{margin-top:18px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+nav{flex-wrap:wrap}.scenario{border-left:4px solid #ff792d;background:#251d19;padding:12px 18px;color:#ffd7ba}
+.map,.links{background:#18181f;border:1px solid #393840;border-radius:20px;padding:clamp(16px,3vw,36px);margin:22px 0}
+.map{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:center;gap:12px;text-align:center}
+.map b{color:#ffab70;font-size:19px;display:block}.map i{font:24px system-ui;color:#ffab70}.map span{display:block;color:#dedde5;font-size:15px}
+.links{display:flex;gap:32px;align-items:center;justify-content:space-between}.links img{width:174px;display:block;border-radius:8px}.links a:not(.qr){display:inline-block;color:#ffac78;border-bottom:1px solid;margin:6px 18px 6px 0}
+.versions{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}.versions span{border-left:3px solid #ff964f;padding:4px 14px;color:#efedf2}
+@media(max-width:850px){.map{grid-template-columns:1fr;gap:6px}.map i{transform:rotate(90deg)}.links{flex-direction:column;align-items:flex-start}header{flex-wrap:wrap;height:auto}nav{flex-wrap:wrap;gap:12px}}
+
+.detail{align-items:start}
+.detail h3{grid-area:1/1;margin:6px 0;line-height:1.35;text-wrap:balance}
+.detail p{grid-area:1/2}
+.detail .measure{visibility:hidden;pointer-events:none;user-select:none}
+@media(max-width:820px){.detail{grid-template-columns:1fr}.detail p{grid-area:2/1}}
+
+.team{color:#fff;font-weight:600;letter-spacing:.06em}
+h2,h3,summary{text-wrap:balance}header{flex-wrap:wrap;gap:16px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,3vw,42px);margin:26px 0}
+.trio>div{border-top:2px solid #fd8844;padding-top:14px}
+.trio p,.pair p{margin:6px 0}.trio h3{font-size:21px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.pair>div{border-left:2px solid #634532;padding-left:18px}
+.score{display:flex;align-items:center;flex-wrap:wrap;gap:10px 32px;border-top:2px solid #ff964f;padding-top:18px}
+.score strong{font:650 clamp(46px,6vw,78px)/1.15 system-ui;color:#ff995a;letter-spacing:-.045em}
+.score p{flex:1 1 310px;margin:0;color:#e4e2e7}
+@media(max-width:700px){.trio,.pair{grid-template-columns:1fr}.trio{gap:20px}nav{font-size:14px}.trio h3{margin:4px 0}.map{margin-top:16px}}
+
+#operation{scroll-margin-top:16px}
+.package{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:clamp(18px,3vw,36px);border:1px solid #49382f;border-radius:18px;background:linear-gradient(110deg,#281d18,#19191f 70%)}
+.package h3{margin:0;font-size:clamp(22px,2.5vw,32px)}
+.package p{margin:8px 0;color:#dbd9e0}
+.package .meta{font-size:15px;color:#ffb27e}
+.package .controls{display:grid;gap:10px;min-width:220px;text-align:center}
+.package button:disabled{cursor:not-allowed;background:#27262c;color:#d1cfd6;filter:none}
+.package .btn{display:block}
+#guide{scroll-margin-top:22px;margin-top:28px}
+#guide summary{display:flex;align-items:center;gap:14px;padding:17px 0;list-style:none}
+#guide summary::-webkit-details-marker{display:none}
+#guide summary::after{content:"+";margin-left:auto;color:#ff995b;font:24px monospace}
+#guide details[open] summary::after{content:"−"}
+#guide details{border-bottom:1px solid #38373f;padding:0}
+#guide ol,#guide ul{padding:0 0 0 1.5em;max-width:78ch;margin:0 0 22px;color:#d6d5dc}
+#guide li{padding:4px 0 4px 5px}
+#guide li::marker{color:#ff9a5c}
+#guide b{color:white}
+#guide summary small{flex-shrink:0}
+#operation .req{max-width:none;margin:16px 0;color:#cccbd2}
+#operation .req a{color:#ffab74;text-decoration:underline}
+@media(max-width:760px){.package{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.package .controls{min-width:0}#guide summary{gap:8px;font-size:16px}}
+#features .trio{margin-bottom:0}#features .trio h3{margin-top:0}
+@media(min-width:851px){nav{gap:clamp(12px,1.7vw,26px)}}
+@media(max-width:540px){nav{display:grid;grid-template-columns:repeat(4,auto);gap:9px 16px}nav a{font-size:13px}.hero .kicker{font-size:clamp(10px,2.9vw,13px);letter-spacing:.025em}.hero h1{font-size:min(11.6vw,46px)}.hero p{text-wrap:pretty}.hero{padding-top:26px}.actions .btn{font-size:14px;padding:10px 12px}}
+</style></head><body>
+<header><a class="brand" href="#top"><i class="shield" aria-hidden="true">S</i><span>Smart<b>Lock</b></span></a><nav aria-label="展示導覽"><a href="#why">設計動機</a><a href="#flow">驗證流程</a><a href="#system">系統架構</a><a href="#history">開發歷程</a><a href="#evidence">實測結果</a><a href="#operation">操作說明</a><a href="#resources">技術資源</a></nav></header>
+<main id="top"><section class="hero"><div><div class="kicker">國立勤益科技大學 · 電子工程系實務專題（二）</div><h1>多因子<span>智慧安全鎖</span></h1><p>手指按下感測器，抬頭看向鏡頭，再說出暗號。系統逐關確認三種生物特徵是否屬於同一人。已綁定 Telegram 的使用者，還需唸出當次收到的四位數字。</p><p class="team">王躍凱　楊家軒　王筠提</p><div class="actions"><a class="btn primary" href="#flow">探索驗證流程</a><a class="btn" href="#operation">安裝與操作說明</a></div></div>
+<figure class="screen"><div class="chrome"><span class="dots" aria-hidden="true">●●●</span><span>SmartLock / Windows</span></div><div class="shot"><img src="ui.png" alt="專題操作介面：中央橘色盾牌連接指紋、人臉、聲紋、Telegram、WiFi 與 ESP32，下方列出三階段驗證。"></div><figcaption class="caption">操作介面截圖<button id="zoom">放大檢視</button></figcaption></figure></section>
+<section class="section" id="why"><small>DESIGN GOAL</small><h2>為什麼一種辨識還不夠？</h2><div class="trio"><div><h3>指紋可能被複製</h3><p>指紋比對先找出登錄身分，後兩關再依這個身分核對人臉和聲音。</p></div><div><h3>影像可能被冒用</h3><p>照片或影片可能干擾人臉判斷。系統還會檢查聲紋，現階段尚未加入眨眼活體偵測。</p></div><div><h3>固定暗號可能被重播</h3><p>已綁定的使用者每次收到不同的四碼，舊錄音即使包含正確暗號，也可能因數字不符而遭拒。</p></div></div><p class="scenario">我們以保險箱為應用情境，將三道驗證串成一次操作，並分別記錄哪一關通過、哪一關需要重試。</p></section><section class="section" id="features"><small>SMARTLOCK FOR WINDOWS</small><h2>從身分核對到門鎖控制</h2><div class="trio"><div><h3>多模態身分驗證</h3><p>先以指紋找出登錄身分，再核對人臉與聲紋。綁定 Telegram 後，另加一次性四碼驗證。</p></div><div><h3>整合式操作介面</h3><p>同一個視窗即可註冊使用者、切換收音與攝影設備，並查看每一關的驗證結果。</p></div><div><h3>獨立軟體部署</h3><p>Windows 安裝程式整合 Python 執行環境與辨識模型，展示電腦無須另行配置開發工具。</p></div></div></section><section class="section" id="flow"><small>AUTHENTICATION</small><h2>一次開鎖，經過哪三關？</h2><div class="steps" role="group" aria-label="選擇階段"></div><div class="detail" aria-live="polite"><h3 id="stage"></h3><p id="explain"></p></div></section>
+ <section class="section" id="system"><small>SYSTEM DESIGN</small><h2>從辨識結果到門鎖動作</h2>
+<div class="map" role="group" aria-label="從感測器到門鎖的處理流程">
+<div><b>感測輸入</b><span>AS608 經 ESP32 回傳指紋結果</span><span>攝影機與麥克風連接電腦</span></div><i>→</i>
+<div><b>Windows 電腦</b><span>Python 整合三階段判斷</span><span>已綁定者加驗 Telegram 四碼</span></div><i>⇄</i>
+<div><b>ESP32</b><span>透過 Wi-Fi 交換狀態與指令</span></div><i>→</i>
+<div><b>門鎖機構</b><span>SG90 帶動門閂</span></div></div><div class="rows"><details open><summary>電腦端｜整合身分判斷</summary><p>Python 主程式串接指紋結果、攝影機與麥克風。依設計，完成各階段後才送出開鎖指令。畫面上的「門鎖已連線」只說明通訊狀態，實體鎖的動作仍需現場觀察。</p></details><details><summary>門鎖端｜ESP32、Wi-Fi 與 AS608</summary><p>AS608 在感測器端比對指紋。ESP32 負責門鎖端的硬體控制，透過 Wi-Fi 與電腦交換狀態和指令。SG90 帶動門閂，韌體設定開鎖 3 秒後自動回鎖。LED 與蜂鳴器提供現場提示。</p></details></div></section>
+<section class="section" id="tech"><small>RECOGNITION</small><h2>一句話，核對三件事</h2><div class="trio"><div><h3>誰在說話？</h3><p>系統比對這次錄音與註冊時的聲紋，確認說話者是否符合指紋對應的身分。</p></div><div><h3>說了什麼？</h3><p>Vosk 在電腦端辨識語音，核對使用者唸出的暗號。</p></div><div><h3>驗證碼還有效嗎？</h3><p>已綁定 Telegram 的使用者還需唸出當次四碼。驗證碼限用一次，60 秒後失效。</p></div></div></section><section class="section" id="console"><small>WINDOWS CONSOLE</small><h2>從第一次註冊到日常開鎖</h2><div class="trio"><div><h3>約 3 分鐘完成註冊</h3><p>依序登錄指紋的 3 個部位、5 個角度的人臉與 8 句聲紋。畫面倒數後自動進入下一步。</p></div><div><h3>按一次開始驗證</h3><p>指紋、人臉、語音依序進行。已綁定者收到驗證碼後，依畫面倒數唸出暗號與數字。</p></div><div><h3>在同一個視窗管理</h3><p>可修改名稱、補登指紋、綁定 Telegram、切換攝影機和麥克風，或連上門鎖 Wi-Fi。</p></div></div></section><section class="section" id="history"><small>DEVELOPMENT</small><h2>五代程式如何改進身分核對？</h2><p>從串接三種辨識技術，到加入動態驗證碼與引導式註冊，點選各階段查看設計如何演進。</p><div class="rows"><details><summary>Project 1｜把三種線索串成一次驗證</summary><p>指紋先找出身分，再以 MediaPipe 偵測與 dlib 核對人臉。最後由 Vosk 辨識暗號、Resemblyzer 比對聲紋，電腦透過 Wi-Fi 與 ESP32 門鎖端通訊。</p></details><details><summary>Project 2｜對齊人臉，辨別說話者</summary><p>SCRFD 取得五個人臉特徵點，對齊影像後交給 ArcFace 比對。聲紋加入 ECAPA-TDNN 與 Resemblyzer 備援，並以語音活動偵測判斷何時結束錄音。</p></details><details><summary>Project 3｜處理口罩與當次驗證碼</summary><p>人臉流程加入遮罩比對。已綁定 Telegram 的使用者須唸出暗號與當次收到的四碼；未綁定者沿用固定暗號。程式也加入驗證失敗通知。</p></details><details><summary>Project 4｜整合連線、介面與運行紀錄</summary><p>新增介面主題、Wi-Fi 管理與紀錄功能，擴充連線設定及設備狀態的操作流程。</p></details><details open><summary>Project 5｜強化註冊與多模態辨識</summary><p>整合指紋、人臉與聲紋的註冊步驟，透過畫面提示與倒數引導使用者完成登錄，並調整辨識及 Wi-Fi 設定流程。</p></details></div></section><section class="section" id="evidence"><small>TEST RESULTS</small><h2>聲紋比對達標率</h2><div class="score"><strong>93.3%</strong><p>同一位測試者的 15 次有效錄音中，14 次聲紋分數達到判定門檻。</p></div></section><section id="operation" class="section"><small>USER GUIDE</small><h2>安裝與操作說明</h2><p class="req">完整驗證需要具備 Wi-Fi 的 Windows 電腦、攝影機、麥克風，以及已接妥 AS608 指紋感測器與 SG90 伺服馬達的 ESP32 門鎖。<a href="#resources">查看技術資源</a></p>
+<div id="guide" tabindex="-1"><details open><summary><small>01</small>安裝與首次啟動</summary><ol>
+<li>更新或重裝前，請先備份本機使用者資料與設定，並關閉 SmartLock。</li>
+<li>在 Windows x64 電腦執行專題團隊提供的安裝檔，依精靈完成安裝。可選擇建立桌面捷徑。</li>
+<li>安裝程式會檢查 Microsoft Visual C++ x64 執行環境，必要時安裝。完成後從「開始」選單開啟 <b>SmartLock</b>，等待模型載入。</li></ol></details>
+<details><summary><small>02</small>連接門鎖與測試收音</summary><ol>
+<li>接上攝影機與麥克風，開啟門鎖電源。在<b>系統設定</b>選取攝影機與麥克風。</li>
+<li>按<b>測試麥克風（3 秒）</b>，用平常說話的音量試錄。確認能收到聲音後，按<b>儲存設定</b>。</li>
+<li>按<b>電腦連到門鎖 WiFi</b>，確認介面顯示門鎖已連線。若要接收 Telegram 驗證碼，電腦也需要能連上網際網路。</li></ol></details>
+<details><summary><small>03</small>註冊使用者與綁定 Telegram</summary><ol>
+<li>取得使用者同意後，按<b>註冊使用者</b>，依畫面指示分別用同一根手指的中央、偏上及偏側位置感應。</li>
+<li>依提示完成 5 個角度的人臉擷取，再朗讀 8 句話建立聲紋。完成後，到<b>使用者管理</b>確認登錄結果。</li>
+<li>需要動態驗證碼時，先在<b>系統設定</b>完成 Telegram 機器人設定並儲存，再到<b>使用者管理</b>綁定對應帳號。未綁定者使用固定暗號與聲紋。</li></ol></details>
+<details><summary><small>04</small>執行三階段驗證</summary><ol>
+<li>按<b>開始驗證</b>，將已登錄的手指放上感測器，再面向鏡頭，保持臉部清晰可見。</li>
+<li>看到錄音提示後唸出暗號。已綁定 Telegram 的使用者須在同一次錄音中接著唸出當次四碼。驗證碼有效期為 60 秒。</li>
+<li>三關通過後，觀察鎖舌是否實際作動。韌體預設 3 秒後回鎖，請確認鎖舌已回到原位。</li></ol></details>
+<details><summary><small>05</small>常見問題排查</summary><ul>
+<li><b>找不到門鎖</b>　確認 ESP32 已供電，電腦連上門鎖的 Wi-Fi，再回到系統設定檢查連線。</li>
+<li><b>沒有影像或聲音</b>　確認 Windows 允許桌面應用程式使用攝影機與麥克風，關閉占用裝置的其他程式，再重新選擇設備。</li>
+<li><b>收不到驗證碼</b>　檢查網際網路連線、機器人設定與使用者綁定。若驗證碼已過期，請重新開始驗證。</li>
+<li><b>提示重錄</b>　降低背景噪音，靠近麥克風，在倒數結束後清楚唸完整句。</li></ul></details></div></section><section class="section" id="resources"><small>PROJECT RESOURCES</small><h2>技術資源</h2><div class="links"><div><h3>SmartLock 原始碼與技術文件</h3><p>掃描 QR Code 或點選下方連結，查看 Python 驗證流程、ESP32 韌體與五代開發紀錄。</p><a href="https://github.com/JiasyuanYang/NCUT-SmartLock">GitHub 原始碼 ↗</a><a href="https://github.com/JiasyuanYang/NCUT-SmartLock/blob/main/CHANGELOG.md">五代開發紀錄 ↗</a><a href="https://github.com/JiasyuanYang/NCUT-SmartLock/blob/main/docs/setup.md">模型與重建條件 ↗</a><a href="https://github.com/JiasyuanYang/NCUT-SmartLock/blob/main/docs/verification.md">測試範圍 ↗</a></div><a class="qr" href="https://github.com/JiasyuanYang/NCUT-SmartLock"><img src="github.png" alt="掃碼開啟 GitHub 原始碼"></a></div></section></main>
+<footer>王躍凱　楊家軒　王筠提<br>SmartLock 多因子智慧安全鎖　／　國立勤益科技大學 電子工程系 實務專題</footer>
+<dialog id="viewer" aria-label="最新版操作介面"><button id="close">關閉</button><div class="shot"><img src="ui.png" alt="SmartLock 操作介面放大圖"></div></dialog>
+<script>
+const stages=[
+['指紋辨識','AS608','先找出指紋對應的使用者','AS608 在感測器端比對指紋，找出登錄身分。已綁定者會收到 Telegram 驗證碼。指紋比對失敗 3 次即中止本次流程。'],
+['人臉確認','ArcFace','鏡頭前的人是否為同一人？','SCRFD 定位人臉後，由 ArcFace 比對特徵。連續 3 幀都符合指紋對應的身分後，才進入語音驗證。'],
+['聲紋＋驗證碼','Voice / OTP','同時核對說話者與內容','已綁定 Telegram 的使用者需唸出暗號與當次四碼，未綁定者使用固定暗號。聲紋比對回答「誰在說」，語音辨識核對「說了什麼」；兩項各有不同的驗證目的。']];
+const group=document.querySelector('.steps');
+function select(i){document.querySelector('#stage').textContent=stages[i][2];document.querySelector('#explain').textContent=stages[i][3];[...group.children].forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)))}
+stages.forEach(([name,model],i)=>{const b=document.createElement('button');b.className='step';b.innerHTML='<small>0'+(i+1)+'</small><strong>'+name+'</strong><span>'+model+'</span>';b.onclick=()=>select(i);group.append(b)});select(0);
+const detail=document.querySelector('.detail');
+for(const stage of stages){
+ for(const [tag,index] of [['h3',2],['p',3]]){
+  const size=document.createElement(tag);
+  size.className='measure';size.setAttribute('aria-hidden','true');
+  size.textContent=stage[index];detail.append(size);
+ }
+}
+const viewer=document.querySelector('#viewer');document.querySelector('#zoom').onclick=()=>viewer.showModal();document.querySelector('#close').onclick=()=>viewer.close();
+</script></body></html>
+
+
+
