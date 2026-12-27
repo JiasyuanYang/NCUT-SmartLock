@@ -4,7 +4,7 @@
 
 當指紋辨識出一位使用者，鏡頭前的人和說出暗號的人是否也符合這個身分？SmartLock 依序核對指紋、人臉與聲紋，由 Windows 電腦整合結果，再透過 Wi-Fi 通知 ESP32 控制門鎖。
 
-[專題展示網站](https://ncut-smartlock-exhibit.jiasyuan-y.chatgpt.site) · [五代開發紀錄](CHANGELOG.md) · [重建與模型清單](docs/setup.md) · [測試範圍](docs/verification.md)
+[專題展示網站](https://jiasyuanyang.github.io/NCUT-SmartLock/) · [五代開發紀錄](CHANGELOG.md) · [重建與模型清單](docs/setup.md) · [測試範圍](docs/verification.md)
 
 | 項目 | 版本與用途 |
 |---|---|
@@ -35,4 +35,4 @@ flowchart TD
 
 掃碼查看驗證流程及測試紀錄。公開副本未附使用者資料、模型權重與 Windows 安裝包，請先閱讀重建條件。
 
-[<img src="site.png" width="164" alt="專題展示網站 QR Code">](https://ncut-smartlock-exhibit.jiasyuan-y.chatgpt.site)
+[<img src="site.png" width="164" alt="專題展示網站 QR Code">](https://jiasyuanyang.github.io/NCUT-SmartLock/)
