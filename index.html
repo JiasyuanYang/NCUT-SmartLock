@@ -34,24 +34,25 @@ h2,h3,summary{text-wrap:balance}header{flex-wrap:wrap;gap:16px}
 .package .controls{display:grid;gap:10px;min-width:220px;text-align:center}
 .package button:disabled{cursor:not-allowed;background:#27262c;color:#d1cfd6;filter:none}
 .package .btn{display:block}
-#guide{scroll-margin-top:22px;margin-top:28px}
-#guide summary{display:flex;align-items:center;gap:14px;padding:17px 0;list-style:none}
-#guide summary::-webkit-details-marker{display:none}
-#guide summary::after{content:"+";margin-left:auto;color:#ff995b;font:24px monospace}
-#guide details[open] summary::after{content:"−"}
-#guide details{border-bottom:1px solid #38373f;padding:0}
+:is(#guide,#outlook){scroll-margin-top:22px;margin-top:28px}
+:is(#guide,#outlook) summary{display:flex;align-items:center;gap:14px;padding:17px 0;list-style:none}
+:is(#guide,#outlook) summary::-webkit-details-marker{display:none}
+:is(#guide,#outlook) summary::after{content:"+";margin-left:auto;color:#ff995b;font:24px monospace}
+:is(#guide,#outlook) details[open] summary::after{content:"−"}
+:is(#guide,#outlook) details{border-bottom:1px solid #38373f;padding:0}
 #guide ol,#guide ul{padding:0 0 0 1.5em;max-width:78ch;margin:0 0 22px;color:#d6d5dc}
 #guide li{padding:4px 0 4px 5px}
 #guide li::marker{color:#ff9a5c}
 #guide b{color:white}
-#guide summary small{flex-shrink:0}
+:is(#guide,#outlook) summary small{flex-shrink:0}
 #operation .req{max-width:none;margin:16px 0;color:#cccbd2}
 #operation .req a{color:#ffab74;text-decoration:underline}
-@media(max-width:760px){.package{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.package .controls{min-width:0}#guide summary{gap:8px;font-size:16px}}
+@media(max-width:760px){.package{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.package .controls{min-width:0}:is(#guide,#outlook) summary{gap:8px;font-size:16px}}
 #features .trio{margin-bottom:0}#features .trio h3{margin-top:0}
 @media(min-width:851px){nav{gap:clamp(12px,1.7vw,26px)}}
 @media(max-width:540px){nav{display:grid;grid-template-columns:repeat(4,auto);gap:9px 16px}nav a{font-size:13px}.hero .kicker{font-size:clamp(10px,2.9vw,13px);letter-spacing:.025em}.hero h1{font-size:min(11.6vw,46px)}.hero p{text-wrap:pretty}.hero{padding-top:26px}.actions .btn{font-size:14px;padding:10px 12px}}
 .privacy-note{border-left:3px solid #ff914c;background:#19191f;padding:15px 20px;margin:0 0 18px;color:#dedde3;line-height:1.8}.privacy-note strong{display:block;color:#ffab74;margin-bottom:4px}#scope p{color:#d6d5dc;max-width:52em;line-height:1.85;margin:10px 0 0}
+#outlook p{padding:0 0 18px;margin:0;color:#d6d5dc;max-width:48em;line-height:1.8}#outlook summary{cursor:pointer}
 </style></head><body>
 <header><a class="brand" href="#top"><i class="shield" aria-hidden="true">S</i><span>Smart<b>Lock</b></span></a><nav aria-label="展示導覽"><a href="#why">設計動機</a><a href="#flow">驗證流程</a><a href="#system">系統架構</a><a href="#history">開發歷程</a><a href="#operation">操作說明</a><a href="#resources">軟體下載</a></nav></header>
 <main id="top"><section class="hero"><div><div class="kicker">國立勤益科技大學 · 電子工程系實務專題（二）</div><h1>多因子<span>智慧安全鎖</span></h1><p>手指按下感測器，抬頭看向鏡頭，再說出暗號。系統逐關確認三種生物特徵是否屬於同一人。已綁定 Telegram 的使用者，還需唸出當次收到的四位數字。</p><p class="team">王躍凱　楊家軒　王筠提</p><div class="actions"><a class="btn primary" href="#flow">探索驗證流程</a><a class="btn" href="#operation">安裝與操作說明</a></div></div>
@@ -84,7 +85,11 @@ h2,h3,summary{text-wrap:balance}header{flex-wrap:wrap;gap:16px}
 <li><b>驗證時聽到提示音</b>　依新版主程式設定，指紋或語音可重試時提示 2 聲，一般驗證失敗提示 3 聲。每輪累積 3 次驗證失敗會警示 10 聲，首次暫停 60 秒。請依畫面提示再試。</li><li><b>找不到門鎖</b>　確認 ESP32 已供電，電腦連上門鎖的 Wi-Fi，再回到系統設定檢查連線。</li>
 <li><b>沒有影像或聲音</b>　確認 Windows 允許桌面應用程式使用攝影機與麥克風，關閉占用裝置的其他程式，再重新選擇設備。</li>
 <li><b>收不到驗證碼</b>　檢查網際網路連線、機器人設定與使用者綁定。若驗證碼已過期，請重新開始驗證。</li>
-<li><b>提示重錄</b>　降低背景噪音，靠近麥克風，在倒數結束後清楚唸完整句。</li></ul></details></div></section><section class="section" id="resources"><small>PROJECT RESOURCES</small><h2>軟體下載與技術資源</h2><div class="package" style="margin-bottom:24px"><div><small>WINDOWS x64　／　PUBLIC</small><h3>SmartLock 公開版 v1.0.4</h3><p>供非商業研究使用。需自備相容的 ESP32 門鎖、配對資料及人臉模型。</p><p class="meta">Windows 64 位元　·　EXE　·　555.2 MB</p></div><div class="controls"><a class="btn primary" href="https://github.com/JiasyuanYang/NCUT-SmartLock/releases/download/v1.0.4-public/SmartLock_Setup_1_0_4_public.exe">下載 Windows 版 ↓</a><a class="btn" href="#operation">首次設定與操作</a><a href="https://github.com/JiasyuanYang/NCUT-SmartLock/releases/tag/v1.0.4-public">版本說明與 SHA-256 ↗</a></div></div><div class="links"><div><h3>SmartLock 原始碼與技術文件</h3><p>掃描 QR Code 或點選下方連結，查看 Python 驗證流程、ESP32 韌體與五代開發紀錄。</p><a href="https://github.com/JiasyuanYang/NCUT-SmartLock">GitHub 原始碼 ↗</a><a href="https://github.com/JiasyuanYang/NCUT-SmartLock/blob/main/CHANGELOG.md">五代開發紀錄 ↗</a><a href="https://github.com/JiasyuanYang/NCUT-SmartLock/blob/main/docs/setup.md">模型與重建條件 ↗</a><a href="https://github.com/JiasyuanYang/NCUT-SmartLock/blob/main/docs/verification.md">測試範圍 ↗</a></div><a class="qr" href="https://github.com/JiasyuanYang/NCUT-SmartLock"><img src="github.png" alt="掃碼開啟 GitHub 原始碼"></a></div></section><section class="section" id="scope"><small>RESEARCH SCOPE</small><h2>研究範圍與限制</h2><p>本專題以保險箱為情境，驗證指紋、人臉與聲紋辨識能否依序核對同一位使用者，並由 Windows 電腦通知 ESP32 控制門閂。</p><p>光線、環境噪音與收音設備都可能影響辨識結果。目前尚未進行大規模使用者測試，也未取得門禁安全認證。本原型僅供研究與教學展示，不建議用於保管貴重物品。</p></section></main>
+<li><b>提示重錄</b>　降低背景噪音，靠近麥克風，在倒數結束後清楚唸完整句。</li></ul></details></div></section><section class="section" id="resources"><small>PROJECT RESOURCES</small><h2>軟體下載與技術資源</h2><div class="package" style="margin-bottom:24px"><div><small>WINDOWS x64　／　PUBLIC</small><h3>SmartLock 公開版 v1.0.4</h3><p>供非商業研究使用。需自備相容的 ESP32 門鎖、配對資料及人臉模型。</p><p class="meta">Windows 64 位元　·　EXE　·　555.2 MB</p></div><div class="controls"><a class="btn primary" href="https://github.com/JiasyuanYang/NCUT-SmartLock/releases/download/v1.0.4-public/SmartLock_Setup_1_0_4_public.exe">下載 Windows 版 ↓</a><a class="btn" href="#operation">首次設定與操作</a><a href="https://github.com/JiasyuanYang/NCUT-SmartLock/releases/tag/v1.0.4-public">版本說明與 SHA-256 ↗</a></div></div><div class="links"><div><h3>SmartLock 原始碼與技術文件</h3><p>掃描 QR Code 或點選下方連結，查看 Python 驗證流程、ESP32 韌體與五代開發紀錄。</p><a href="https://github.com/JiasyuanYang/NCUT-SmartLock">GitHub 原始碼 ↗</a><a href="https://github.com/JiasyuanYang/NCUT-SmartLock/blob/main/CHANGELOG.md">五代開發紀錄 ↗</a><a href="https://github.com/JiasyuanYang/NCUT-SmartLock/blob/main/docs/setup.md">模型與重建條件 ↗</a><a href="https://github.com/JiasyuanYang/NCUT-SmartLock/blob/main/docs/verification.md">測試範圍 ↗</a></div><a class="qr" href="https://github.com/JiasyuanYang/NCUT-SmartLock"><img src="github.png" alt="掃碼開啟 GitHub 原始碼"></a></div></section><section class="section" id="scope"><small>RESEARCH SCOPE</small><h2>研究範圍與限制</h2><p>本專題以保險箱為情境，驗證指紋、人臉與聲紋辨識能否依序核對同一位使用者，並由 Windows 電腦通知 ESP32 控制門閂。</p><p>光線、環境噪音與收音設備都可能影響辨識結果。目前尚未進行大規模使用者測試，也未取得門禁安全認證。本原型僅供研究與教學展示，不建議用於保管貴重物品。</p></section><section class="section" id="future"><small>FUTURE DEVELOPMENT</small><h2>未來展望與優化方向</h2><div id="outlook"><details><summary><small>01</small>管理員權限控管</summary><p>規劃加入管理員身分驗證，依角色限制註冊、刪除使用者及測試開鎖等操作。</p></details>
+<details><summary><small>02</small>資料與隱私管理</summary><p>規劃加密儲存生物特徵資料，設定保存期限，並讓使用者刪除資料時能一併清除備份與相關紀錄。</p></details>
+<details><summary><small>03</small>緊急應變與備援開鎖</summary><p>規劃備援供電與斷線處理流程，並評估在設備故障時，如何讓授權使用者安全開鎖。</p></details>
+<details><summary><small>04</small>通訊加密與裝置憑證</summary><p>規劃加密電腦與門鎖間的通訊，為每台裝置配置獨立憑證，讓雙方能確認彼此身分。</p></details>
+<details><summary><small>05</small>嵌入式獨立運算</summary><p>評估將人臉、聲紋與語音辨識移至嵌入式 AI 平台，量測辨識速度與耗電量，並由 ESP32 負責門鎖控制，降低對 Windows 電腦的依賴。</p></details></div></section></main>
 <footer>王躍凱　楊家軒　王筠提<br>SmartLock 多因子智慧安全鎖　／　國立勤益科技大學 電子工程系 實務專題</footer>
 <dialog id="viewer" aria-label="最新版操作介面"><button id="close">關閉</button><div class="shot"><img src="ui.png" alt="SmartLock 操作介面放大圖"></div></dialog>
 <script>
