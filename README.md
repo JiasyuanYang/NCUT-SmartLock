@@ -6,11 +6,15 @@
 
 [專題展示網站](https://jiasyuanyang.github.io/NCUT-SmartLock/) · [五代開發紀錄](CHANGELOG.md) · [重建與模型清單](docs/setup.md) · [測試範圍](docs/verification.md)
 
-| 項目 | 版本與用途 |
+## 版本與下載
+
+| 項目 | 用途與範圍 |
 |---|---|
-| 網站展示基準 | Windows v1.0.1 Candidate，保留當時的展示紀錄 |
-| 本儲存庫 | Project 5.0 原始碼審閱版，已替換裝置連線設定 |
-| 最新測試封裝 | Windows v1.0.3 Candidate TkFix，跨機與硬體驗收待完成 |
+| [Project 5.1 原始碼](main_app.py) | 對應團隊 V5 的修訂版。已移除實際裝置憑證，需自行設定與準備模型。 |
+| Windows v1.0.4 Stable | 團隊實機展示版，採限制存取，不對外提供內含裝置設定的安裝檔。 |
+| [Windows v1.0.4 Public](https://github.com/JiasyuanYang/NCUT-SmartLock/releases/tag/v1.0.4-public) | 公開研究版。首次匯入人臉模型，每次啟動輸入自有裝置的配對資料。 |
+
+要安裝公開版，請選擇發行頁的 **SmartLock_Setup_1_0_4_public.exe**。該頁自動產生的 Source code 壓縮檔對應發行當時的舊快照。最新審閱版請看 main 分支。公開版特有的配對及匯入介面與團隊版不同，詳見[安裝及重建說明](docs/setup.md)。
 
 ## 系統架構
 
@@ -20,7 +24,7 @@ flowchart TD
   E <-->|Wi-Fi| P["Windows 驗證程式"]
   C["攝影機"] --> P
   M["麥克風"] --> P
-  P <-->|已綁定時| T["Telegram"]
+  P <-->|啟用並綁定時| T["Telegram"]
   E --> L["伺服馬達與鎖具"]
 ```
 
@@ -28,11 +32,15 @@ flowchart TD
 
 1. 從 [main_app.py](main_app.py) 追蹤介面與驗證順序，搭配 [指紋模組](modules/finger_module.py) 確認使用者身分。
 2. [人臉模組](modules/face_module.py) 以 SCRFD 定位人臉，再以 ArcFace 比對特徵。
-3. [語音模組](modules/voice_module.py) 用 Vosk 核對說了什麼，用 ECAPA-TDNN 或備援引擎 Resemblyzer 判斷是誰在說話。已綁定者還須唸出 [Telegram](modules/telegram_module.py) 當次傳送的四碼。
+3. [語音模組](modules/voice_module.py) 用 Vosk 核對說了什麼，用 ECAPA-TDNN 或備援引擎 Resemblyzer 判斷是誰在說話。[Telegram](modules/telegram_module.py) 啟用且使用者已綁定時，文字判定改核對當次四碼，聲紋仍須通過。
 4. 對照 [門鎖通訊](modules/lock_module.py)、[Wi-Fi 設定](modules/wifi_module.py) 與 [ESP32 韌體](smartlock_esp32/smartlock_esp32.ino)，查看指令如何傳到鎖具。
 
-## 現場展示
+## 展示與使用限制
 
-掃碼查看驗證流程及測試紀錄。公開副本未附使用者資料、模型權重與 Windows 安裝包，請先閱讀重建條件。
+本專題是多模態生物辨識與門鎖控制的研究原型。三種生物特徵依序核對同一身分。正常驗證流程由 Windows 控制，ESP32 依授權指令驅動 SG90，更新後的韌體設定為 5 秒後執行回鎖。
+
+- 請由團隊監督展示，限制主控電腦的操作權。工程測試與使用者管理功能尚未設獨立管理員驗證。
+- 僅在可信任的隔離網路使用。連線採 HTTP 與共用權杖，請勿用於保管貴重物品。
+- 註冊前須取得同意。請依[測試及清理清單](docs/verification.md)處理影像、聲音與指紋資料。
 
 [<img src="site.png" width="164" alt="專題展示網站 QR Code">](https://jiasyuanyang.github.io/NCUT-SmartLock/)

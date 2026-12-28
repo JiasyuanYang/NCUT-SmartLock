@@ -36,6 +36,10 @@ VOICE_RETRY_SEC = 2       # 聲音失敗後幾秒自動重錄
 OTP_AUTO_SEC = 3          # 驗證碼送到後幾秒自動開始錄音（先看一下手機上的數字）
 LOCKOUT_AFTER = 3         # 連續驗證失敗幾次後暫時鎖定
 LOCKOUT_SEC = 60          # 第一次鎖定秒數，之後每多失敗一次加倍（上限 10 分鐘）
+# 蜂鳴器（2026-12-26）：以前只有連續失敗 3 次才響，單次失敗完全沒聲音
+WRONG_FINGER_BEEPS = 2    # 按錯指紋、聲音沒過（還有機會再試）：嗶嗶 2 聲
+FAIL_BEEPS = 3            # 這次驗證失敗：嗶嗶嗶 3 聲
+ALARM_BEEPS = 10          # 連續失敗 3 次、暫停驗證：長警報 10 聲（約 2.5 秒）
 FINGER_POLL_MS = 150      # 每 0.15 秒向 ESP32 拿一次結果（掃描由 ESP32 在背景自己做）
 FINGER_TIMEOUT_SEC = 30   # 指紋關逾時
 FINGER_MAX_FAILS = 3      # 指紋不符幾次就失敗
@@ -58,7 +62,9 @@ class SmartLockApp:
 
         self.known = {}
         self.ready = False
-        self.fail_streak = 0      # 連續驗證失敗次數（成功就歸零）
+        self.fail_streak = 0      # 連續驗證失敗次數（成功就歸零；Telegram 通知用）
+        self.round_fails = 0      # 這一輪的失敗次數（滿 3 次就警報＋暫停，然後重新算）
+        self.lock_count = 0       # 成功之前已經被暫停幾次（每次暫停時間加倍）
         self.lock_until = 0
         self.stage = "idle"
         self.enroll_page = None
@@ -1028,6 +1034,7 @@ class SmartLockApp:
             return
         self.hint.config(text=f"✗ {msg}，請移開後再試（{self.finger_fails}/{FINGER_MAX_FAILS}）",
                          fg=RED)
+        self._buzz(WRONG_FINGER_BEEPS)
         # ESP32 會等手指移開才比對下一次，所以只要短暫停一下讓使用者看到訊息
         self.finger_pause_until = time.time() + 0.5
 
@@ -1270,6 +1277,7 @@ class SmartLockApp:
             return
         self.voice_retry += 1
         if self.voice_retry < 3:
+            self._buzz(WRONG_FINGER_BEEPS)    # 這次沒過、還能再試：嗶嗶 2 聲（跟按錯指紋一樣）
             self._voice_retry_countdown(f"✗ {r['reason']}（{self.voice_retry}/3）", RED)
         else:
             self._update_step("voice", "fail")
@@ -1278,6 +1286,8 @@ class SmartLockApp:
     # ================= 結果 =================
     def _all_passed(self):
         self.fail_streak = 0
+        self.round_fails = 0
+        self.lock_count = 0
         self.stage = "result"
         name = self._name(self.identified_user)
         self._clear_content()
@@ -1326,6 +1336,18 @@ class SmartLockApp:
             traceback.print_exc()
         return None
 
+    def _buzz(self, times):
+        """叫 ESP32 的蜂鳴器響 times 聲（背景送出，不會卡畫面）。
+        ESP32 剛好在忙（例如正在讀指紋）送不到的話，0.6 秒後再試一次"""
+        def work():
+            for attempt in range(2):
+                ok, msg = lock_module.alarm(times)
+                print(f"[蜂鳴器] 響 {times} 聲：{'OK' if ok else '沒有響，' + msg}")
+                if ok:
+                    return
+                time.sleep(0.6)
+        threading.Thread(target=work, daemon=True).start()
+
     def _verify_failed(self, reason):
         prev_stage = self.stage
         self.stage = "result"
@@ -1343,14 +1365,19 @@ class SmartLockApp:
         alarm = False
         if counted:
             self.fail_streak += 1
-            if self.fail_streak >= LOCKOUT_AFTER and time.time() >= self.lock_until:
+            self.round_fails += 1
+            # 以前：暫停過一次之後，每次失敗都直接警報（「嗶 3 聲」永遠不會出現）
+            # 現在：每一輪都要失敗 3 次才警報；暫停時間照樣一次比一次長（60→120→240…秒）
+            if self.round_fails >= LOCKOUT_AFTER and time.time() >= self.lock_until:
                 alarm = True
-                sec = min(600, LOCKOUT_SEC * 2 ** (self.fail_streak - LOCKOUT_AFTER))
+                sec = min(600, LOCKOUT_SEC * 2 ** self.lock_count)
+                self.lock_count += 1
+                self.round_fails = 0
                 self.lock_until = time.time() + sec
                 tk.Label(self.content, text=f"連續失敗 {self.fail_streak} 次，暫停驗證 {sec} 秒",
                          font=self.f_normal, bg=BG, fg=YELLOW).pack()
-                # 連續失敗 3 次才響蜂鳴器
-                threading.Thread(target=lock_module.alarm, args=(5,), daemon=True).start()
+            # 每次失敗都響：一般失敗嗶 3 聲，連續失敗 3 次（暫停驗證）長警報
+            self._buzz(ALARM_BEEPS if alarm else FAIL_BEEPS)
             telegram_module.notify_failure(reason, self.fail_streak, snapshot, alarm)
         self._set_status("驗證失敗，保持上鎖")
         who = self._name(self.identified_user) if self.identified_user else "未知"

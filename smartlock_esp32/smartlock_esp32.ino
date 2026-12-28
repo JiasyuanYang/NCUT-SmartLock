@@ -47,7 +47,7 @@ const int FP_TX_PIN  = 17;   // 接 AS608 的 RX
 
 const int LOCK_ANGLE   = 0;
 const int UNLOCK_ANGLE = 90;
-const unsigned long UNLOCK_MS = 3000;
+const unsigned long UNLOCK_MS = 5000;    // 開鎖後保持幾毫秒才自動上鎖（5 秒）
 
 WebServer server(80);
 Servo lockServo;
